@@ -41,7 +41,7 @@ Every pull request runs all of these, plus a build, a dependency audit and a sec
 
 Deployment is not set up yet. In outline:
 
-1. Create a Supabase project, apply the migrations with `npx supabase db push`, and require email confirmation.
+1. Create a Supabase project, apply the migrations with `npx supabase db push --remote=<project ref>`, and require email confirmation.
 2. Sign in with `npx cf auth login`.
 3. Run `npx cf deploy --secrets-file <file>`, where the file sets the two variables in `.env.example`.
 4. Check that `/health` returns 200.
