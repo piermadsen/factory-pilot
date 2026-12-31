@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "vite.config.ts",
+    "vitest.config.ts",
+    "react-router.config.ts",
+    "playwright.config.ts",
+    "e2e/**/*",
+
+    ".github/**/*.ts"
+  ],
+  "compilerOptions": {
+    "lib": ["DOM", "ES2024"],
+    "types": ["node"]
+  }
+}
