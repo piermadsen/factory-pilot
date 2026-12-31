@@ -29,6 +29,7 @@ test("wrong credentials and weak passwords are explained", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveText("That email or password is not right.");
 
   await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(page.getByRole("heading", { name: "Create account" })).toBeVisible();
   await page.getByLabel("Email").fill(user.email);
   await page.getByLabel("Password").fill("short");
   await page.getByRole("button", { name: "Create account" }).click();
@@ -52,7 +53,7 @@ test("the session cookie is out of reach of scripts", async ({ page, context }) 
 
 test("a tampered session is rejected", async ({ page, context }) => {
   const user = await signUp(page);
-  const [cookie] = await context.cookies();
+  const cookie = (await context.cookies()).find(({ name }) => name.endsWith("-auth-token"));
   if (!cookie) throw new Error("No session cookie");
 
   // Keep the token's format but claim to be someone else, so only the signature is wrong.
