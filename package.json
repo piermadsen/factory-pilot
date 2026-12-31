@@ -17,7 +17,7 @@
     "db:env": "supabase status -o env --override-name api.url=SUPABASE_URL --override-name auth.publishable_key=SUPABASE_PUBLISHABLE_KEY | grep -E '^SUPABASE_(URL|PUBLISHABLE_KEY)=' > .env",
     "db:stop": "supabase stop",
     "db:test": "supabase db lint --schema public --fail-on warning && supabase test db",
-    "db:types": "supabase gen types --schema public > app/lib/database.types.ts",
+    "db:types": "supabase gen types --schema public > app/lib/database.types.ts && biome format --write app/lib/database.types.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
