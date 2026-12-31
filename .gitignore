@@ -3,3 +3,11 @@
 !.env.example
 node_modules/
 .DS_Store
+.react-router/
+build/
+.cloudflare/
+*.tsbuildinfo
+playwright-report/
+test-results/
+supabase/.temp/
+supabase/.branches/
